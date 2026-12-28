@@ -72,12 +72,16 @@
   .detail p{text-align:center;color:var(--muted);font-style:italic;font-size:14.5px;line-height:1.55;margin-bottom:14px}
   .wrow{display:flex;justify-content:space-between;align-items:center;padding:11px 4px;border-top:1px solid var(--line);font-size:16px}
   .wrow .amt{color:var(--gold2)}
-  .tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;
-    padding:12px 16px calc(12px + env(safe-area-inset-bottom));
-    background:linear-gradient(180deg,transparent,rgba(11,10,8,.94) 38%)}
-  .tab{flex:1;max-width:260px;padding:14px;border-radius:99px;border:1px solid var(--line);background:#14120e;
-    color:var(--muted);font-family:Georgia,serif;font-size:16px;cursor:pointer;letter-spacing:.04em}
-  .tab.active{color:#141005;background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold);font-weight:bold}
+  .tabs{position:fixed;left:0;right:0;bottom:0;display:flex;height:62px;
+    padding-bottom:env(safe-area-inset-bottom);
+    background:rgba(16,14,11,.97);border-top:1px solid var(--line);backdrop-filter:blur(8px);z-index:20}
+  .tab{flex:1;position:relative;border:0;background:transparent;color:var(--muted);
+    font-family:Georgia,serif;font-size:13px;cursor:pointer;letter-spacing:.05em;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px}
+  .tab .ic{font-size:19px;line-height:1}
+  .tab.active{color:var(--gold2)}
+  .tab.active::before{content:'';position:absolute;top:0;left:18%;right:18%;height:2px;
+    background:linear-gradient(90deg,transparent,var(--gold),transparent)}
   .hidden{display:none}
   .foot{text-align:center;color:#6d6350;font-size:12px;font-style:italic;margin-top:36px}
 </style>
@@ -130,8 +134,8 @@
 </div>
 
 <nav class="tabs">
-  <button class="tab active" id="btn-board">Leaderboard</button>
-  <button class="tab" id="btn-winner">Winner 30 Days</button>
+  <button class="tab active" id="btn-board"><span class="ic">&#9819;</span>Leaderboard</button>
+  <button class="tab" id="btn-winner"><span class="ic">&#9813;</span>Winner 30 Days</button>
 </nav>
 
 <script>
