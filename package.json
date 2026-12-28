@@ -1,0 +1,1 @@
+{"description":"30 Days Challenge leaderboard - premium black and gold, top 5 winners and lucky draw.","engines":{"node":">=18"},"main":"server.js","name":"30-days-challenge-leaderboard","private":true,"scripts":{"start":"node server.js"},"version":"1.0.0"}

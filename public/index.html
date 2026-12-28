@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>30 Days Challenge</title>
+<meta name="theme-color" content="#0b0a08">
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  :root{--gold:#c9a45c;--gold2:#e8cf96;--gold3:#8a6d33;--ink:#f3ead8;--muted:#a99f8a;--card:#161410;--line:#2c2619}
+  body{background:#0b0a08;color:var(--ink);font-family:Georgia,'Times New Roman',serif;min-height:100dvh;
+    background-image:radial-gradient(ellipse 90% 45% at 50% -5%,rgba(201,164,92,.16),transparent 65%)}
+  .wrap{max-width:560px;margin:0 auto;padding:26px 18px 110px}
+  .eyebrow{text-align:center;letter-spacing:.42em;font-size:11px;color:var(--gold);text-transform:uppercase;font-family:Arial,sans-serif}
+  h1{text-align:center;font-size:clamp(30px,8vw,42px);font-weight:400;margin:10px 0 4px;letter-spacing:.02em}
+  h1 em{font-style:italic;color:var(--gold2)}
+  .rule{display:flex;align-items:center;gap:12px;margin:16px auto 20px;max-width:320px;color:var(--gold)}
+  .rule:before,.rule:after{content:"";flex:1;height:1px;background:linear-gradient(90deg,transparent,var(--gold3))}
+  .rule:after{background:linear-gradient(90deg,var(--gold3),transparent)}
+  .arch{border:1px solid var(--line);border-radius:180px 180px 18px 18px;padding:38px 20px 24px;text-align:center;
+    background:linear-gradient(180deg,rgba(201,164,92,.07),rgba(22,20,16,.4) 55%);position:relative;overflow:hidden}
+  .arch:before{content:"";position:absolute;inset:7px;border:1px solid rgba(201,164,92,.25);border-radius:170px 170px 14px 14px;pointer-events:none}
+  .arch .label{letter-spacing:.34em;font-size:10px;color:var(--muted);text-transform:uppercase;font-family:Arial,sans-serif}
+  .amount{font-size:clamp(46px,14vw,68px);line-height:1.08;margin:8px 0 2px;
+    background:linear-gradient(180deg,#f6e3b4,#c9a45c 55%,#96762f);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .day{color:var(--gold2);font-style:italic;font-size:16px;margin-top:4px}
+  .bar{height:6px;border-radius:99px;background:#262118;margin:20px 6px 10px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,var(--gold3),var(--gold2));transition:width 1s ease}
+  .stats{display:flex;justify-content:space-between;font-family:Arial,sans-serif;font-size:12px;color:var(--muted);padding:0 6px}
+  .stats b{color:var(--ink);font-size:15px;display:block;font-family:Georgia,serif;font-weight:400}
+  .pct{text-align:center;color:var(--gold);font-family:Arial,sans-serif;font-size:12px;letter-spacing:.2em;margin-top:10px}
+  h2{text-align:center;font-weight:400;font-size:24px;margin:34px 0 6px}
+  h2 em{color:var(--gold2);font-style:italic}
+  .sub{text-align:center;color:var(--muted);font-size:14px;font-style:italic;margin-bottom:20px}
+  .podium{display:flex;align-items:flex-end;justify-content:center;gap:10px;margin:26px 0 8px}
+  .spot{flex:1;max-width:160px;text-align:center}
+  .crown{width:44px;height:32px;margin:0 auto 6px;display:block}
+  .spot.first .crown{width:58px;height:42px}
+  .avatar{width:62px;height:62px;border-radius:50%;margin:0 auto 8px;display:flex;align-items:center;justify-content:center;
+    background:#1d1a14;border:1px solid var(--gold3);color:var(--gold2);font-size:22px}
+  .spot.first .avatar{width:78px;height:78px;font-size:28px;border-color:var(--gold);box-shadow:0 0 26px rgba(201,164,92,.35)}
+  .pname{font-size:16px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pamt{color:var(--gold2);font-size:15px;margin-top:2px}
+  .pedestal{margin-top:12px;border:1px solid var(--line);border-bottom:none;border-radius:10px 10px 0 0;
+    display:flex;align-items:center;justify-content:center;font-size:26px;color:var(--gold);
+    background:linear-gradient(180deg,rgba(201,164,92,.14),rgba(22,20,16,.2))}
+  .spot.first .pedestal{height:96px}.spot.second .pedestal{height:68px}.spot.third .pedestal{height:50px}
+  .open{color:var(--muted);font-style:italic;font-size:14px}
+  .search{width:100%;padding:13px 16px;border-radius:12px;border:1px solid var(--line);background:var(--card);
+    color:var(--ink);font-size:15px;font-family:Georgia,serif;outline:none;margin:18px 0 12px}
+  .search:focus{border-color:var(--gold3)}
+  .row{display:flex;align-items:center;gap:14px;padding:14px 16px;border:1px solid var(--line);border-radius:14px;
+    background:linear-gradient(180deg,#171410,#12100c);margin-bottom:10px}
+  .rank{width:34px;text-align:center;color:var(--gold);font-size:18px;flex:none}
+  .ravatar{width:44px;height:44px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;
+    background:#1d1a14;border:1px solid var(--line);color:var(--gold2);font-size:17px}
+  .rname{flex:1;min-width:0;font-size:17px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ramt{color:var(--gold2);font-size:17px;white-space:nowrap}
+  .empty{text-align:center;color:var(--muted);font-style:italic;padding:34px 10px;border:1px dashed var(--line);border-radius:16px}
+  .options{display:flex;gap:12px;margin-top:6px}
+  .option{flex:1;border:1px solid var(--line);border-radius:16px;padding:20px 12px;text-align:center;cursor:pointer;
+    background:linear-gradient(180deg,#171410,#100e0a);transition:border-color .2s,transform .15s}
+  .option:active{transform:scale(.98)}
+  .option.active{border-color:var(--gold);box-shadow:0 0 22px rgba(201,164,92,.18)}
+  .option .t{font-size:17px;line-height:1.3}
+  .option .p{font-size:30px;margin:10px 0 2px;background:linear-gradient(180deg,#f6e3b4,#c9a45c 60%,#96762f);
+    -webkit-background-clip:text;background-clip:text;color:transparent}
+  .option .s{color:var(--muted);font-size:12.5px;font-style:italic}
+  .detail{margin-top:18px;border:1px solid var(--line);border-radius:16px;padding:22px 18px;
+    background:linear-gradient(180deg,rgba(201,164,92,.06),rgba(22,20,16,.3))}
+  .detail h3{font-weight:400;font-size:21px;text-align:center;margin-bottom:6px}
+  .detail p{text-align:center;color:var(--muted);font-style:italic;font-size:14.5px;line-height:1.55;margin-bottom:14px}
+  .wrow{display:flex;justify-content:space-between;align-items:center;padding:11px 4px;border-top:1px solid var(--line);font-size:16px}
+  .wrow .amt{color:var(--gold2)}
+  .tabs{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;gap:8px;
+    padding:12px 16px calc(12px + env(safe-area-inset-bottom));
+    background:linear-gradient(180deg,transparent,rgba(11,10,8,.94) 38%)}
+  .tab{flex:1;max-width:260px;padding:14px;border-radius:99px;border:1px solid var(--line);background:#14120e;
+    color:var(--muted);font-family:Georgia,serif;font-size:16px;cursor:pointer;letter-spacing:.04em}
+  .tab.active{color:#141005;background:linear-gradient(180deg,var(--gold2),var(--gold));border-color:var(--gold);font-weight:bold}
+  .hidden{display:none}
+  .foot{text-align:center;color:#6d6350;font-size:12px;font-style:italic;margin-top:36px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="eyebrow">The Royal</div>
+  <h1>30 Days <em>Challenge</em></h1>
+  <div class="rule">&#10022;</div>
+
+  <section id="tab-board">
+    <div class="arch">
+      <div class="label">Grand Target</div>
+      <div class="amount" id="target">&#8377;90,000</div>
+      <div class="day" id="dayline">The challenge awaits its first name</div>
+      <div class="bar"><i id="barfill"></i></div>
+      <div class="stats">
+        <div><b id="collected">&#8377;0</b>Collected</div>
+        <div style="text-align:right"><b id="togo">&#8377;90,000</b>Still to go</div>
+      </div>
+      <div class="pct" id="pct">0% COMPLETE</div>
+    </div>
+
+    <h2>The <em>Leaderboard</em></h2>
+    <div class="sub">Every name, every rupee &mdash; in the open.</div>
+    <div class="podium" id="podium"></div>
+    <input class="search" id="search" type="text" placeholder="Search a name&hellip;" autocomplete="off">
+    <div id="list"></div>
+  </section>
+
+  <section id="tab-winner" class="hidden">
+    <h2>Winner <em>30 Days</em></h2>
+    <div class="sub">Two ways to win when the challenge ends.</div>
+    <div class="options">
+      <div class="option active" id="opt-top">
+        <div class="t">Top 5<br>Winners</div>
+        <div class="p">&#8377;2,000</div>
+        <div class="s">each &middot; &#8377;10,000 pool</div>
+      </div>
+      <div class="option" id="opt-lucky">
+        <div class="t">Five Lucky<br>Names</div>
+        <div class="p">&#8377;200</div>
+        <div class="s">each &middot; bot draw</div>
+      </div>
+    </div>
+    <div class="detail" id="detail"></div>
+  </section>
+
+  <div class="foot">30 Days Challenge &middot; May the finest name wear the crown.</div>
+</div>
+
+<nav class="tabs">
+  <button class="tab active" id="btn-board">Leaderboard</button>
+  <button class="tab" id="btn-winner">Winner 30 Days</button>
+</nav>
+
+<script>
+var board = null, prize = 'top';
+function inr(n){ return '\u20B9' + Number(n||0).toLocaleString('en-IN'); }
+function esc(s){ return String(s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+function crown(color){
+  return '<svg class="crown" viewBox="0 0 64 44" fill="none"><path d="M6 36 L2 12 L20 24 L32 6 L44 24 L62 12 L58 36 Z" fill="'+color+'"/><rect x="6" y="38" width="52" height="4" rx="2" fill="'+color+'"/><circle cx="32" cy="28" r="3.4" fill="#0b0a08" opacity=".45"/></svg>';
+}
+function initial(name){ return esc((name||'?').trim().charAt(0).toUpperCase()); }
+
+function render(){
+  if(!board) return;
+  var s = board.settings || {}, target = s.targetAmount || 90000, days = s.totalDays || 30;
+  document.getElementById('target').textContent = inr(target);
+  var pct = target ? Math.min(100, Math.round(board.totalCollected / target * 100)) : 0;
+  document.getElementById('collected').textContent = inr(board.totalCollected);
+  document.getElementById('togo').textContent = inr(Math.max(0, target - board.totalCollected));
+  document.getElementById('pct').textContent = pct + '% COMPLETE';
+  document.getElementById('barfill').style.width = pct + '%';
+  document.getElementById('dayline').textContent =
+    board.ended ? 'The challenge has ended' :
+    board.day ? ('Day ' + board.day + ' of ' + days) :
+    'The challenge awaits its first name';
+
+  var p = board.participants;
+  var order = [ {i:1,cls:'second',color:'#c7ccd4',rank:'2'}, {i:0,cls:'first',color:'#e3c27a',rank:'1'}, {i:2,cls:'third',color:'#c08a5a',rank:'3'} ];
+  document.getElementById('podium').innerHTML = order.map(function(o){
+    var person = p[o.i];
+    if(!person) return '<div class="spot '+o.cls+'">' + crown(o.color) +
+      '<div class="avatar">?</div><div class="open">Open spot</div>' +
+      '<div class="pedestal">'+o.rank+'</div></div>';
+    return '<div class="spot '+o.cls+'">' + crown(o.color) +
+      '<div class="avatar">'+initial(person.name)+'</div>' +
+      '<div class="pname">'+esc(person.name)+'</div>' +
+      '<div class="pamt">'+inr(person.amount)+'</div>' +
+      '<div class="pedestal">'+o.rank+'</div></div>';
+  }).join('');
+
+  renderList(); renderDetail();
+}
+
+function renderList(){
+  var q = document.getElementById('search').value.trim().toLowerCase();
+  var rows = board.participants.map(function(person, i){ return {person:person, rank:i+1}; })
+    .filter(function(r){ return r.rank > 3 && (!q || r.person.name.toLowerCase().indexOf(q) >= 0); });
+  var el = document.getElementById('list');
+  if(!board.participants.length){
+    el.innerHTML = '<div class="empty">No names yet.<br>The first crown is waiting.</div>'; return;
+  }
+  if(!rows.length){
+    el.innerHTML = '<div class="empty">' + (q ? 'No name matches your search.' : 'The crown spots above hold every name so far.') + '</div>'; return;
+  }
+  el.innerHTML = rows.map(function(r){
+    return '<div class="row"><div class="rank">'+r.rank+'</div>' +
+      '<div class="ravatar">'+initial(r.person.name)+'</div>' +
+      '<div class="rname">'+esc(r.person.name)+'</div>' +
+      '<div class="ramt">'+inr(r.person.amount)+'</div></div>';
+  }).join('');
+}
+
+function renderDetail(){
+  var el = document.getElementById('detail');
+  document.getElementById('opt-top').classList.toggle('active', prize === 'top');
+  document.getElementById('opt-lucky').classList.toggle('active', prize === 'lucky');
+  if(prize === 'top'){
+    var top = board.participants.slice(0,5);
+    el.innerHTML = '<h3>Top 5 Winners</h3>' +
+      '<p>When the challenge completes, the five names at the very top of the leaderboard receive \u20B92,000 each.</p>' +
+      (top.length ? top.map(function(person,i){
+        return '<div class="wrow"><span>'+(i+1)+'. '+esc(person.name)+'</span><span class="amt">'+inr(2000)+'</span></div>';
+      }).join('') : '<div class="empty">The top five spots are still open.</div>');
+  } else {
+    var lucky = board.luckyWinners || [];
+    el.innerHTML = '<h3>Five Lucky Names</h3>' +
+      '<p>On the final day, our bot randomly chooses five names from the leaderboard. Each lucky name receives \u20B9200.</p>' +
+      (lucky.length ? lucky.map(function(name){
+        return '<div class="wrow"><span>'+esc(name)+'</span><span class="amt">'+inr(200)+'</span></div>';
+      }).join('') : '<div class="empty">The bot will draw on the final day.</div>');
+  }
+}
+
+function showTab(which){
+  document.getElementById('tab-board').classList.toggle('hidden', which !== 'board');
+  document.getElementById('tab-winner').classList.toggle('hidden', which !== 'winner');
+  document.getElementById('btn-board').classList.toggle('active', which === 'board');
+  document.getElementById('btn-winner').classList.toggle('active', which === 'winner');
+  window.scrollTo(0,0);
+}
+document.getElementById('btn-board').onclick = function(){ showTab('board'); };
+document.getElementById('btn-winner').onclick = function(){ showTab('winner'); };
+document.getElementById('opt-top').onclick = function(){ prize='top'; renderDetail(); };
+document.getElementById('opt-lucky').onclick = function(){ prize='lucky'; renderDetail(); };
+document.getElementById('search').oninput = renderList;
+
+fetch('/api/board').then(function(r){ return r.json(); }).then(function(data){
+  board = data; render();
+}).catch(function(){
+  document.getElementById('list').innerHTML = '<div class="empty">Could not load the leaderboard. Please refresh.</div>';
+});
+</script>
+</body>
+</html>
